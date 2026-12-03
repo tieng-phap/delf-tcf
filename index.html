@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* ======================= CHỈ CẦN SỬA KHỐI NÀY ======================= */
+window.CFG = {
+  APP_URL: 'https://tieng-phap.github.io/delf-tcf/app/',
+  SUPPORT_EMAIL: 'nghvukt3@gmail.com',      // ← email nhận câu hỏi / yêu cầu hoàn tiền của người học
+  OWNER: 'NGUYEN HOANG VU',                       // ← họ tên chủ trang (không dấu), giống tên đăng ký Polar/Stripe
+  TRIAL_DAYS: 3,
+  REFUND_DAYS: 7,
+  PLANS: [   // [tên VI, tên EN, giá VND, giá USD, nổi bật?]
+    ['VIP 1 tháng',  'VIP 1 month',   149000,  6.99,  false],
+    ['VIP 3 tháng',  'VIP 3 months',  399000,  17.99, false],
+    ['VIP 6 tháng',  'VIP 6 months',  699000,  29.99, false],
+    ['VIP 9 tháng',  'VIP 9 months',  949000,  39.99, false],
+    ['VIP 12 tháng', 'VIP 12 months', 1199000, 49.99, true ],
+    ['VIP trọn đời', 'VIP lifetime',  1790000, 69.99, false]
+  ]
+};
+/* ==================================================================== */
+</script>
+<title>Luyện thi DELF &amp; TCF – Tiếng Pháp A1 → C1</title>
+<meta name="description" content="Học tiếng Pháp A1 → C1 có bản dịch tiếng Việt: 5 500+ từ vựng, 340 điểm ngữ pháp, 1 000+ bài đọc – nghe – nói – viết luyện thi DELF & TCF. Dùng thử miễn phí 3 ngày.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Luyện thi DELF & TCF">
+<meta property="og:title" content="Luyện thi DELF & TCF – Tiếng Pháp A1 → C1">
+<meta property="og:description" content="5 500+ từ vựng, 340 điểm ngữ pháp, 1 000+ bài đọc – nghe – nói – viết, có bản dịch tiếng Việt. Dùng thử miễn phí 3 ngày.">
+<meta property="og:url" content="https://tieng-phap.github.io/delf-tcf/">
+<meta property="og:image" content="https://tieng-phap.github.io/delf-tcf/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 20'><rect width='10' height='20' fill='%230055a4'/><rect x='10' width='10' height='20' fill='%23fff'/><rect x='20' width='10' height='20' fill='%23ef4135'/></svg>">
+<style>
+  :root{--blue:#0055a4;--navy:#002654;--red:#ef4135;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#f8fafc;line-height:1.6}
+  body.en .vi, body:not(.en) .en{display:none!important}
+  a{color:var(--blue)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+  /* top bar */
+  .top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;gap:14px;height:58px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:800;color:var(--navy);text-decoration:none;white-space:nowrap}
+  .flag{display:inline-flex;border-radius:4px;overflow:hidden}.flag i{width:9px;height:18px}
+  .top nav{display:flex;gap:16px;margin-left:auto;font-size:14px}
+  .top nav a{color:#334155;text-decoration:none;font-weight:600}
+  .lang{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 9px;font-weight:700;cursor:pointer;font-size:13px}
+  @media(max-width:720px){.top nav{display:none}.lang{margin-left:auto}}
+  /* hero */
+  .hero{background:linear-gradient(135deg,var(--navy),var(--blue) 55%,#4f46e5);color:#fff;padding:56px 0 64px}
+  .hero h1{margin:0 0 10px;font-size:clamp(32px,6vw,52px);line-height:1.1}
+  .hero .sub{font-size:19px;color:#fde68a;font-weight:600;margin-bottom:18px}
+  .hero p{max-width:640px;color:#dbeafe;font-size:17px;margin:0 0 26px}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:12px;padding:14px 26px;font-weight:800;font-size:17px;text-decoration:none;cursor:pointer}
+  .btn.go{background:#22c55e;color:#fff;box-shadow:0 10px 26px rgba(0,0,0,.25)}.btn.go:hover{background:#16a34a}
+  .btn.ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35)}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px}
+  .stats div b{display:block;font-size:28px}.stats div span{color:#bfdbfe;font-size:14px}
+  .fb{display:none;margin:0 0 22px;max-width:520px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:14px 16px;font-size:15px}
+  .fb b{color:#fde68a}.fb .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .fb .row a,.fb .row button{flex:1;min-width:150px;border:0;border-radius:10px;padding:11px;font-weight:700;font-size:14px;cursor:pointer;text-align:center;text-decoration:none;background:#fff;color:var(--navy)}
+  .fb .row .y{background:#fbbf24;color:#1f2937}
+  .fb .steps{margin:10px 0 0;padding-left:20px}.fb .steps li{margin-bottom:4px}
+  .fb .lnk{display:flex;gap:6px;margin-top:10px}.fb .lnk input{flex:1;min-width:0;border:0;border-radius:8px;padding:10px 12px;font-size:16px;font-weight:700;color:#0f172a;text-align:center}
+  .fb .warn{display:none;margin-top:10px;background:#fef3c7;color:#78350f;border-radius:10px;padding:9px 11px;font-size:14px}
+  .alt{margin-top:12px;font-size:13px;color:#bfdbfe}.alt a{color:#fde68a;font-weight:700}
+  /* sections */
+  section{padding:56px 0}
+  h2{font-size:30px;margin:0 0 8px;color:var(--navy)}
+  .lead{color:var(--mut);margin:0 0 28px;font-size:16px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+  .card .ic{font-size:28px}.card h3{margin:8px 0 6px;font-size:17px}.card p{margin:0;color:#475569;font-size:15px}
+  /* pricing */
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:820px){.plans{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){.plans{grid-template-columns:1fr}}
+  .plan{position:relative;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:20px}
+  .plan.hot{border-color:#f59e0b;background:#fffbeb;box-shadow:0 10px 30px rgba(245,158,11,.18)}
+  .plan .tag{position:absolute;top:-11px;right:14px;background:#ef4444;color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px}
+  .plan h3{margin:0 0 6px;font-size:17px}
+  .plan .vnd{font-size:28px;font-weight:900;color:var(--navy)}
+  .plan .usd{font-size:15px;color:#475569;font-weight:700}
+  .plan .pm{font-size:13px;color:var(--mut);margin-top:4px}
+  .plan .save{display:inline-block;margin-top:8px;background:#dcfce7;color:#166534;font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px}
+  .incl{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 22px;font-size:15px}
+  .incl div::before{content:"✔";color:#16a34a;font-weight:900;margin-right:8px}
+  .pay{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+  .pay .card > b{display:block;margin-bottom:4px}
+  /* faq + legal */
+  details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:700}
+  details p{margin:10px 0 0;color:#475569}
+  .legal{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:16px}
+  .legal h3{margin:0 0 8px;color:var(--navy)}
+  .legal ul{margin:6px 0 0;padding-left:20px;color:#334155}
+  .legal li{margin-bottom:6px}
+  footer{background:var(--navy);color:#cbd5e1;padding:34px 0;font-size:14px}
+  footer a{color:#fde68a}
+  footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#"><span class="flag"><i style="background:#0055a4"></i><i style="background:#fff;outline:1px solid #e2e8f0"></i><i style="background:#ef4135"></i></span>Luyện thi DELF &amp; TCF</a>
+  <nav>
+    <a href="#features"><span class="vi">Tính năng</span><span class="en">Features</span></a>
+    <a href="#pricing"><span class="vi">Bảng giá</span><span class="en">Pricing</span></a>
+    <a href="#faq"><span class="vi">Câu hỏi</span><span class="en">FAQ</span></a>
+    <a href="#terms"><span class="vi">Điều khoản</span><span class="en">Terms</span></a>
+    <a href="#contact"><span class="vi">Liên hệ</span><span class="en">Contact</span></a>
+  </nav>
+  <button class="lang" id="lang">EN</button>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <h1>Luyện thi DELF &amp; TCF</h1>
+  <div class="sub"><span class="vi">Học tiếng Pháp A1 → C1 · có bản dịch tiếng Việt</span><span class="en">Learn French A1 → C1 · with Vietnamese translations</span></div>
+  <p><span class="vi">Ứng dụng học trên trình duyệt cho người Việt chuẩn bị thi DELF và TCF: học từ vựng, ngữ pháp và luyện đủ 4 kỹ năng đọc – nghe – nói – viết theo từng unité, có thống kê tiến độ.</span>
+     <span class="en">A browser-based learning app for Vietnamese speakers preparing for the DELF and TCF exams: vocabulary, grammar and all four skills (reading, listening, speaking, writing), organised by unit, with progress tracking.</span></p>
+  <div class="fb" id="fb">
+    <span class="vi">⚠️ Bạn đang mở trong ứng dụng <b id="appName">Facebook / Messenger</b> – trình duyệt bên trong ứng dụng này không mở được trang học.</span>
+    <span class="en">⚠️ You are inside the <b id="appNameEn">Facebook / Messenger</b> app, whose built-in browser can't open the app.</span>
+    <ol class="steps">
+      <li><span class="vi">Bấm <b>📋 Sao chép link</b> bên dưới.</span><span class="en">Tap <b>📋 Copy link</b> below.</span></li>
+      <li><span class="vi">Thoát ra, mở <b>Safari</b>, <b>Chrome</b> hoặc ứng dụng <b>Google</b>.</span><span class="en">Leave this app and open <b>Safari</b>, <b>Chrome</b> or the <b>Google</b> app.</span></li>
+      <li><span class="vi">Nhấn giữ vào <b>ô tìm kiếm</b> ở trên cùng → chọn <b>Dán và đi</b> (hoặc Dán rồi bấm Đi).</span><span class="en">Press and hold the <b>search bar</b> at the top → <b>Paste and Go</b> (or Paste, then Go).</span></li>
+    </ol>
+    <div class="small" style="font-size:13px;opacity:.85;margin-top:4px"><span class="vi">Cách khác: bấm <b>⋯</b> ở góc màn hình → <b id="openLabel">“Mở bằng trình duyệt”</b> (nếu ứng dụng có mục này).</span><span class="en">Alternatively: tap <b>⋯</b> in a corner → <b>“Open in external browser”</b> (if available).</span></div>
+    <div class="row"><a class="y" id="chrome" href="#" style="display:none">🌐 <span class="vi">Mở bằng Chrome</span><span class="en">Open in Chrome</span></a><a class="y" id="safari" href="#" style="display:none">🧭 <span class="vi">Thử mở bằng Safari</span><span class="en">Try opening in Safari</span></a><button id="copy">📋 <span class="vi">Sao chép link</span><span class="en">Copy link</span></button></div>
+    <div class="lnk"><input id="lnk" readonly aria-label="link"></div>
+    <div class="warn" id="warn"><span class="vi">Ứng dụng này chặn việc tự mở Safari. Hãy sao chép link và dán vào ô tìm kiếm của Safari / Chrome / Google như hướng dẫn ở trên.</span><span class="en">This app blocks opening Safari automatically. Please copy the link and paste it into the search bar of Safari / Chrome / Google as shown above.</span></div>
+  </div>
+  <div class="cta">
+    <a class="btn go" id="go" href="#">🚀 <span class="vi">Vào học – dùng thử miễn phí</span><span class="en">Start learning – free trial</span></a>
+    <a class="btn ghost" href="#pricing"><span class="vi">Xem bảng giá</span><span class="en">See pricing</span></a>
+  </div>
+  <div class="alt" id="alt"><span class="vi">Trang báo “Sorry, unable to open the file at present”?</span><span class="en">Seeing “Sorry, unable to open the file at present”?</span> <a id="altLink" href="#"><span class="vi">Mở bằng link dự phòng</span><span class="en">Use the backup link</span></a></div>
+  <div class="stats">
+    <div><b>5 500+</b><span class="vi">từ vựng A1 → C1</span><span class="en">words A1 → C1</span></div>
+    <div><b>340</b><span class="vi">điểm ngữ pháp</span><span class="en">grammar lessons</span></div>
+    <div><b>1 000+</b><span class="vi">bài luyện thi</span><span class="en">exam exercises</span></div>
+    <div><b id="trialN">3</b><span class="vi">ngày dùng thử miễn phí</span><span class="en">days free trial</span></div>
+  </div>
+</div></div>
+
+<section id="features"><div class="wrap">
+  <h2><span class="vi">Có gì trong ứng dụng?</span><span class="en">What's inside</span></h2>
+  <p class="lead"><span class="vi">Toàn bộ nội dung có bản dịch tiếng Việt, học được trên điện thoại, máy tính bảng và máy tính.</span><span class="en">All content comes with Vietnamese translations and works on phones, tablets and computers.</span></p>
+  <div class="grid">
+    <div class="card"><div class="ic">📚</div><h3><span class="vi">Từ vựng</span><span class="en">Vocabulary</span></h3><p><span class="vi">5 500+ từ theo cấp độ và unité, có ví dụ, phát âm, Flashcard, Trắc nghiệm và Gõ từ.</span><span class="en">5,500+ words by level and unit, with examples, audio, flashcards, quizzes and typing practice.</span></p></div>
+    <div class="card"><div class="ic">🧩</div><h3><span class="vi">Ngữ pháp</span><span class="en">Grammar</span></h3><p><span class="vi">340 điểm ngữ pháp, mỗi điểm có lý thuyết, bảng chia động từ và 10 câu luyện tập chấm điểm ngay.</span><span class="en">340 grammar points, each with explanations, conjugation tables and 10 instantly graded exercises.</span></p></div>
+    <div class="card"><div class="ic">🎧</div><h3><span class="vi">Đọc – Nghe – Nói – Viết</span><span class="en">Reading, listening, speaking, writing</span></h3><p><span class="vi">1 000+ bài theo dạng đề DELF, có transcript, bài mẫu và bản dịch.</span><span class="en">1,000+ DELF-style exercises with transcripts, model answers and translations.</span></p></div>
+    <div class="card"><div class="ic">📈</div><h3><span class="vi">Lộ trình &amp; thống kê</span><span class="en">Roadmap &amp; stats</span></h3><p><span class="vi">Gợi ý học gì tiếp theo, theo dõi tiến độ từng cấp độ và từng unité.</span><span class="en">Suggestions for what to study next and progress tracking for every level and unit.</span></p></div>
+  </div>
+</div></section>
+
+<section id="pricing" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+  <h2><span class="vi">Bảng giá</span><span class="en">Pricing</span></h2>
+  <p class="lead"><span class="vi">Tài khoản mới được dùng thử đầy đủ tính năng <b class="tdays">3</b> ngày. Sau đó vẫn học miễn phí mỗi ngày với giới hạn, hoặc nâng cấp VIP để học không giới hạn. Mỗi gói trả <b>một lần</b>, <b>không tự động gia hạn</b>.</span>
+     <span class="en">New accounts get full access free for <b class="tdays">3</b> days. After that you can keep learning for free with daily limits, or upgrade to VIP for unlimited access. Each plan is a <b>one-time payment</b> and <b>does not renew automatically</b>.</span></p>
+  <div class="plans" id="plans"></div>
+  <div class="incl">
+    <div><span class="vi">Luyện từ vựng không giới hạn</span><span class="en">Unlimited vocabulary practice</span></div>
+    <div><span class="vi">Luyện thi đọc – nghe – nói – viết không giới hạn</span><span class="en">Unlimited reading, listening, speaking and writing exercises</span></div>
+    <div><span class="vi">Ngữ pháp không giới hạn</span><span class="en">Unlimited grammar lessons</span></div>
+    <div><span class="vi">Kích hoạt ngay sau khi thanh toán</span><span class="en">Activated instantly after payment</span></div>
+  </div>
+  <div class="pay">
+    <div class="card"><b>🇻🇳 <span class="vi">Chuyển khoản ngân hàng Việt Nam (VND)</span><span class="en">Vietnamese bank transfer (VND)</span></b><span class="vi">Quét mã VietQR trong ứng dụng, VIP được kích hoạt tự động sau 10–30 giây.</span><span class="en">Scan the VietQR code in the app; VIP is activated automatically within 10–30 seconds.</span></div>
+    <div class="card"><b>💳 <span class="vi">Thẻ quốc tế (USD)</span><span class="en">International card (USD)</span></b><span class="vi">Visa, Mastercard, Apple Pay, Google Pay. Thanh toán thẻ do <b>Polar</b> (polar.sh) xử lý với vai trò đơn vị bán hàng (Merchant of Record); hoá đơn được gửi qua email.</span><span class="en">Visa, Mastercard, Apple Pay, Google Pay. Card payments are processed by <b>Polar</b> (polar.sh), our Merchant of Record; a receipt is sent by email.</span></div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2><span class="vi">Câu hỏi thường gặp</span><span class="en">FAQ</span></h2>
+  <details><summary><span class="vi">Tôi có cần cài ứng dụng không?</span><span class="en">Do I need to install anything?</span></summary><p><span class="vi">Không. Ứng dụng chạy trên trình duyệt (Chrome, Safari, Edge…), chỉ cần đăng ký tài khoản bằng email.</span><span class="en">No. The app runs in your browser (Chrome, Safari, Edge…); you only need to sign up with an email address.</span></p></details>
+  <details><summary><span class="vi">Hết thời gian dùng thử thì sao?</span><span class="en">What happens after the trial?</span></summary><p><span class="vi">Bạn vẫn học miễn phí mỗi ngày: 20 câu từ vựng, 1 bài luyện thi và 1 bài ngữ pháp. Nâng cấp VIP để học không giới hạn.</span><span class="en">You can keep learning for free every day: 20 vocabulary questions, 1 exam exercise and 1 grammar lesson. Upgrade to VIP for unlimited access.</span></p></details>
+  <details><summary><span class="vi">Gói VIP có tự động trừ tiền hằng tháng không?</span><span class="en">Will I be charged automatically?</span></summary><p><span class="vi">Không. Mỗi gói thanh toán một lần cho đúng thời hạn đã chọn. Hết hạn bạn tự quyết định có mua tiếp hay không.</span><span class="en">No. Each plan is paid once for the period you choose. When it ends, you decide whether to buy again.</span></p></details>
+  <details><summary><span class="vi">Thanh toán xong bao lâu thì có VIP?</span><span class="en">How soon is VIP activated?</span></summary><p><span class="vi">Thường trong vòng 1 phút. Nếu sau 15 phút chưa thấy, hãy gửi email kèm thông tin giao dịch, chúng tôi xử lý trong 24 giờ.</span><span class="en">Usually within a minute. If it isn't active after 15 minutes, email us with your payment details and we'll fix it within 24 hours.</span></p></details>
+</div></section>
+
+<section id="terms" style="padding-top:20px"><div class="wrap">
+  <h2><span class="vi">Điều khoản &amp; chính sách</span><span class="en">Terms &amp; policies</span></h2>
+  <div class="legal">
+    <h3><span class="vi">Điều khoản sử dụng</span><span class="en">Terms of service</span></h3>
+    <ul>
+      <li><span class="vi">Ứng dụng cung cấp nội dung học tiếng Pháp trực tuyến dưới dạng số; quyền truy cập VIP được kích hoạt ngay trong ứng dụng sau khi thanh toán.</span><span class="en">The app provides online French-learning content in digital form; VIP access is activated inside the app immediately after payment.</span></li>
+      <li><span class="vi">Mỗi tài khoản dành cho một người dùng. Không chia sẻ, bán lại tài khoản hoặc sao chép nội dung để phát tán.</span><span class="en">Each account is for one person. Accounts may not be shared or resold, and content may not be copied for redistribution.</span></li>
+      <li><span class="vi">Ứng dụng là công cụ hỗ trợ ôn luyện, không phải đơn vị tổ chức thi và không bảo đảm kết quả thi.</span><span class="en">The app is a study aid; it is not an exam provider and does not guarantee exam results.</span></li>
+      <li><span class="vi">Chúng tôi có thể cập nhật nội dung và tính năng để cải thiện ứng dụng.</span><span class="en">We may update content and features to improve the app.</span></li>
+    </ul>
+  </div>
+  <div class="legal" id="refund">
+    <h3><span class="vi">Chính sách hoàn tiền</span><span class="en">Refund policy</span></h3>
+    <ul>
+      <li><span class="vi">Bạn có thể yêu cầu hoàn tiền trong vòng <b class="rdays">7</b> ngày kể từ ngày thanh toán bằng cách gửi email tới địa chỉ liên hệ bên dưới.</span><span class="en">You can request a refund within <b class="rdays">7</b> days of payment by emailing the contact address below.</span></li>
+      <li><span class="vi">Thanh toán bằng thẻ quốc tế được hoàn qua Polar về đúng thẻ đã dùng; chuyển khoản VND được hoàn về tài khoản ngân hàng đã chuyển.</span><span class="en">Card payments are refunded through Polar to the original card; VND bank transfers are refunded to the sending bank account.</span></li>
+      <li><span class="vi">Nên dùng thử miễn phí trước khi mua để chắc ứng dụng phù hợp với bạn.</span><span class="en">We recommend using the free trial before buying to make sure the app suits you.</span></li>
+    </ul>
+  </div>
+  <div class="legal" id="privacy">
+    <h3><span class="vi">Quyền riêng tư</span><span class="en">Privacy</span></h3>
+    <ul>
+      <li><span class="vi">Chúng tôi chỉ lưu email, tên hiển thị và tiến độ học để vận hành tài khoản; không bán hay chia sẻ dữ liệu cho bên thứ ba.</span><span class="en">We only store your email, display name and learning progress to run your account; we do not sell or share your data.</span></li>
+      <li><span class="vi">Thông tin thẻ do Polar/Stripe xử lý; chúng tôi không nhìn thấy và không lưu số thẻ của bạn.</span><span class="en">Card details are handled by Polar/Stripe; we never see or store your card number.</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<footer id="contact"><div class="wrap">
+  <div><b style="color:#fff">Luyện thi DELF &amp; TCF</b><br><span class="vi">Vận hành bởi</span><span class="en">Operated by</span> <span id="owner"></span></div>
+  <div><span class="vi">Liên hệ / hỗ trợ:</span><span class="en">Contact / support:</span> <a id="mail" href="#"></a></div>
+  <div>© <span id="yr"></span> Luyện thi DELF &amp; TCF</div>
+</div></footer>
+
+<script>
+  var C = window.CFG, $ = function (id) { return document.getElementById(id); };
+  // Ngôn ngữ: mặc định tiếng Việt; máy cài ngôn ngữ khác thì hiện tiếng Anh
+  function setLang(en) { document.body.classList.toggle('en', en); document.documentElement.lang = en ? 'en' : 'vi'; $('lang').textContent = en ? 'VI' : 'EN'; }
+  var q = (location.search.match(/[?&]lang=(\w+)/) || [])[1];
+  setLang(q ? q === 'en' : !/^vi/i.test(navigator.language || 'vi'));
+  $('lang').onclick = function () { setLang(!document.body.classList.contains('en')); };
+  // Thông tin
+  [].forEach.call(document.querySelectorAll('.tdays'), function (e) { e.textContent = C.TRIAL_DAYS; });
+  [].forEach.call(document.querySelectorAll('.rdays'), function (e) { e.textContent = C.REFUND_DAYS; });
+  $('trialN').textContent = C.TRIAL_DAYS;
+  $('owner').textContent = C.OWNER; $('mail').textContent = C.SUPPORT_EMAIL; $('mail').href = 'mailto:' + C.SUPPORT_EMAIL;
+  $('yr').textContent = new Date().getFullYear();
+  // Bảng giá
+  var vnd = function (n) { return n.toLocaleString('vi-VN') + 'đ'; };
+  var base = C.PLANS[0], perBase = base[2];
+  $('plans').innerHTML = C.PLANS.map(function (p, i) {
+    var m = (p[1].match(/(\d+)\s*month/) || [])[1], months = m ? +m : 0;
+    var save = months > 1 ? Math.round((1 - p[2] / (months * perBase)) * 100) : 0;
+    return '<div class="plan' + (p[4] ? ' hot' : '') + '">' + (p[4] ? '<span class="tag"><span class="vi">Phổ biến</span><span class="en">Most popular</span></span>' : '') +
+      '<h3><span class="vi">' + p[0] + '</span><span class="en">' + p[1] + '</span></h3>' +
+      '<div class="vnd">' + vnd(p[2]) + '</div><div class="usd">' + 'US$' + p[3].toFixed(2) + ' <span class="vi" style="font-weight:400">khi trả bằng thẻ</span><span class="en" style="font-weight:400">by card</span></div>' +
+      '<div class="pm">' + (months ? '<span class="vi">≈ ' + vnd(Math.round(p[2] / months / 1000) * 1000) + '/tháng</span><span class="en">≈ US$' + (p[3] / months).toFixed(2) + '/month</span>'
+                                    : '<span class="vi">Trả một lần, dùng mãi mãi</span><span class="en">Pay once, yours forever</span>') + '</div>' +
+      (save >= 3 ? '<span class="save"><span class="vi">Tiết kiệm ' + save + '%</span><span class="en">Save ' + save + '%</span></span>' : '') + '</div>';
+  }).join('');
+  // Vào app (không tự chuyển trang). Trong Facebook/Messenger: hướng dẫn mở bằng trình duyệt ngoài.
+  var ua = navigator.userAgent || '';
+  var appUrl = C.APP_URL.replace('script.google.com/macros/', 'script.google.com/a/~/macros/');   // tránh lỗi "unable to open the file" khi đăng nhập nhiều tài khoản Google
+  var IAB = [[/FBAN|FBAV|FB_IAB|FBIOS|FB4A/i, 'Facebook'], [/MicroMessenger/i, 'WeChat'], [/Messenger/i, 'Messenger'], [/Instagram/i, 'Instagram'], [/Zalo/i, 'Zalo'],
+             [/BytedanceWebview|musical_ly|TikTok/i, 'TikTok'], [/\bLine\//i, 'LINE'], [/Twitter/i, 'X / Twitter']];
+  /* link để sao chép: chính trang này (ngắn, dễ dán) */
+  var base = location.href.split(/[?#]/)[0].replace(/index\.html$/, ''); if (!/\/$/.test(base)) base += '/';
+  var shortUrl = base;
+  var hit = IAB.filter(function (x) { return x[0].test(ua); })[0], inApp = !!hit && /script\.google\.com/.test(C.APP_URL);   /* app trên GitHub mở được ngay trong Facebook/Zalo */
+  var android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  $('go').href = appUrl;
+  $('altLink').href = C.APP_URL;
+  if (inApp) {
+    $('fb').style.display = 'block'; $('go').style.display = 'none'; $('alt').style.display = 'none';
+    $('appName').textContent = $('appNameEn').textContent = hit[1];
+    if (ios) $('openLabel').textContent = '“Mở trong Safari / Open in external browser”';
+    $('lnk').value = shortUrl.replace(/^https:\/\//, '').replace(/\/$/, '');
+    $('lnk').onclick = function () { this.select(); this.setSelectionRange(0, 9999); };
+    /* Android: intent mở thẳng trang học bằng Chrome (Facebook/Zalo trên Android cho phép) */
+    if (android) { var c = $('chrome'); c.href = 'intent://' + appUrl.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(appUrl) + ';end'; c.style.display = 'block'; }
+    /* iOS: Facebook/Messenger thường chặn x-safari-https:// → thử, nếu sau 1,5 giây trang vẫn còn hiện thì báo dùng cách khác */
+    if (ios) {
+      var sf = $('safari'); sf.href = 'x-safari-' + shortUrl; sf.style.display = 'block';
+      sf.onclick = function () {
+        var left = false, mark = function () { left = true; };
+        document.addEventListener('visibilitychange', mark, { once: true }); window.addEventListener('pagehide', mark, { once: true });
+        setTimeout(function () { if (!left && !document.hidden) { $('warn').style.display = 'block'; sf.style.display = 'none'; $('copy').classList.add('y'); } }, 1500);
+      };
+    }
+    $('copy').onclick = function () {
+      var b = this, ok = function () { b.innerHTML = '✔ <span class="vi">Đã sao chép – giờ dán vào ô tìm kiếm của Safari / Chrome / Google</span><span class="en">Copied – now paste it into the search bar of Safari / Chrome / Google</span>'; };
+      var old = function () { var i = $('lnk'); i.focus(); i.select(); i.setSelectionRange(0, 9999); var r = false; try { r = document.execCommand('copy'); } catch (e) {} if (r) ok(); else prompt('Copy:', shortUrl); };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(shortUrl).then(ok).catch(old); else old();
+    };
+  }
+</script>
+</body>
+</html>
